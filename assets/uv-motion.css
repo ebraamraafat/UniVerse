@@ -1,0 +1,174 @@
+/* ==========================================================================
+   uv-motion.css — motion & micro-interaction layer (loaded after uv-craft)
+   --------------------------------------------------------------------------
+   Additive only: no colour, type or layout changes. Every effect uses the
+   existing curve (--uv-ease) or its expo-out sibling, and the same two
+   speeds the craft layer set. Hover effects are gated on (hover:hover) so
+   touch devices never get stuck states; prefers-reduced-motion turns the
+   whole layer off (uv-craft's kill switch plus the block at the bottom).
+
+   Classes set by uv-motion.js:
+     .uvm-r / .uvm-in   scroll reveal (removed again once it has played)
+     .uvm-lift          clickable card: lift, shadow, image zoom, arrow nudge
+     .uvm-tilt          featured card: pointer-follow 3D tilt (fine pointers)
+     .uvm-rip           click ripple host inside a button
+     .uvm-img / -in     lazy image fade-in;  .uvm-sk  its shimmer placeholder
+
+   Revert: delete the <link> to this file and the <script> to uv-motion.js.
+   ========================================================================== */
+
+:root{
+  --uvm-ease:var(--uv-ease,cubic-bezier(.22,.61,.21,1));
+  --uvm-out:cubic-bezier(.16,1,.3,1);
+  --uvm-fast:180ms;
+  --uvm-mid:300ms;
+  --uvm-slow:700ms;
+  --uvm-shadow:0 18px 38px -20px rgba(49,37,33,.34),0 4px 10px -6px rgba(49,37,33,.12);
+}
+
+/* --------------------------------------------------------------------------
+   1. BUTTONS — lift on hover, press on click, ripple, arrow nudge
+   -------------------------------------------------------------------------- */
+html body :is(.btn,.btn-fill,.btn-line,.btn-login,.srch-go,.apply-chip,.md-apply,.md-login,.md-lang,
+  .hcta,.pk-add,.uv-send,.mbcta,.pfind-all,.ggo,.next,.back,.primary,.ghost,.fbtn,.f-pill,.ck button,.addrow,.pf-lk,.pf-act button){
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color var(--uvm-fast) var(--uvm-ease),border-color var(--uvm-fast) var(--uvm-ease),
+    color var(--uvm-fast) var(--uvm-ease),transform var(--uvm-mid) var(--uvm-out),
+    box-shadow var(--uvm-mid) var(--uvm-ease),opacity var(--uvm-mid) var(--uvm-ease);
+}
+@media (hover:hover){
+  html body :is(.btn-fill,.srch-go,.btn-login,.hcta,.md-apply,.uv-send,.mbcta,.ck button):hover{
+    transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(49,37,33,.5)}
+  html body :is(.btn-line,.btn,.pfind-all,.ggo,.next,.back,.primary,.ghost,.fbtn,.pk-add,.pf-lk,.pf-act button):hover{transform:translateY(-2px)}
+  html body .apply-chip.show:hover{transform:translateY(-3px);box-shadow:0 18px 38px -12px rgba(92,64,52,.6)}
+}
+/* press: a quick, shallow squeeze (overrides the craft layer's flat :active) */
+html body :is(.btn,.btn-fill,.btn-line,.btn-login,.srch-go,.md-apply,.md-login,.md-lang,.hcta,.pk-add,.uv-send,
+  .mbcta,.pfind-all,.ggo,.next,.back,.primary,.ghost,.fbtn,.f-pill,.ck button,.addrow,.chip,.mbtn,.md-x,.u-a11y button,.pf-lk,.pf-act button):active{
+  transform:translateY(0) scale(.97)!important;box-shadow:none!important;transition-duration:90ms!important}
+html body .apply-chip.show:active{transform:scale(.96)!important}
+
+/* trailing arrow icons travel a few pixels toward where the link goes */
+html body :is(.btn,.btn-fill,.btn-line,.hcta,.apply-chip,.md-top,.go,.more,.pfind-all,.sr-all,.ggo) > svg:last-child{
+  transition:translate var(--uvm-mid) var(--uvm-out)}
+@media (hover:hover){
+  html[dir=rtl] body :is(.btn,.btn-fill,.btn-line,.hcta,.apply-chip,.md-top,.go,.more,.pfind-all,.sr-all,.ggo):hover > svg:last-child{translate:-4px 0}
+  html[dir=ltr] body :is(.btn,.btn-fill,.btn-line,.hcta,.apply-chip,.md-top,.go,.more,.pfind-all,.sr-all,.ggo):hover > svg:last-child{translate:4px 0}
+}
+
+/* ripple: a soft wash of the button's own text colour, clipped to its shape */
+.uvm-rip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.uvm-rip i{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);
+  animation:uvmRip .62s var(--uvm-out) forwards}
+@keyframes uvmRip{to{transform:scale(1);opacity:0}}
+
+/* --------------------------------------------------------------------------
+   2. CARDS — only cards that actually go somewhere get the hover treatment
+   -------------------------------------------------------------------------- */
+html body .uvm-lift{
+  transition:translate var(--uvm-mid) var(--uvm-out),box-shadow var(--uvm-mid) var(--uvm-ease),
+    border-color var(--uvm-mid) var(--uvm-ease),background-color var(--uvm-mid) var(--uvm-ease),
+    color var(--uvm-fast) var(--uvm-ease),rotate .5s var(--uvm-out)}
+html body .uvm-lift img{transition:scale .8s var(--uvm-out),opacity .6s var(--uvm-ease)}
+html body .uvm-lift :is(.go,.more,.arr) svg,html body .uvm-lift > svg:last-child{transition:translate var(--uvm-mid) var(--uvm-out)}
+@media (hover:hover){
+  html body .uvm-lift:hover{translate:0 -4px;box-shadow:var(--uvm-shadow)}
+  html body .uvm-lift:not(.news-feat):hover img{scale:1.04}
+  html[dir=rtl] body .uvm-lift:hover :is(.go,.more,.arr) svg,html[dir=rtl] body .uvm-lift:hover > svg:last-child{translate:-4px 0}
+  html[dir=ltr] body .uvm-lift:hover :is(.go,.more,.arr) svg,html[dir=ltr] body .uvm-lift:hover > svg:last-child{translate:4px 0}
+}
+html body .uvm-lift:active{translate:0 -1px;transition-duration:90ms}
+
+/* tilt: the JS sets `rotate`; perspective comes from the parent grid */
+html body .uvm-tilt{will-change:rotate;transform-style:flat}
+html body .uvm-tilt.uvm-tilting{transition-property:translate,box-shadow,border-color,background-color,color,rotate;
+  transition-duration:var(--uvm-mid),var(--uvm-mid),var(--uvm-mid),var(--uvm-mid),var(--uvm-fast),120ms}
+
+/* --------------------------------------------------------------------------
+   3. SCROLL REVEAL — fade + rise, staggered per group by --uvm-d
+   -------------------------------------------------------------------------- */
+/* the transition lives on the shown state only, so hiding is instant (no fade-out flash) */
+html body .uvm-r{opacity:0;translate:0 22px;transition:none!important}
+html body .uvm-r.uvm-in{opacity:1;translate:none;
+  transition:opacity .75s var(--uvm-out) var(--uvm-d,0ms),translate .85s var(--uvm-out) var(--uvm-d,0ms)!important}
+@media print{html body .uvm-r{opacity:1!important;translate:none!important}}
+
+/* page heads: the title block settles in on load */
+@keyframes uvmRise{from{opacity:0;translate:0 16px}to{opacity:1;translate:none}}
+html body section.phead .wrap > *{animation:uvmRise .8s var(--uvm-out) both}
+html body section.phead .wrap > :nth-child(2){animation-delay:60ms}
+html body section.phead .wrap > :nth-child(3){animation-delay:120ms}
+html body section.phead .wrap > :nth-child(4){animation-delay:180ms}
+html body section.phead .wrap > :nth-child(5){animation-delay:240ms}
+html body section.phead .wrap > :nth-child(n+6){animation-delay:300ms}
+
+/* --------------------------------------------------------------------------
+   4. NAVIGATION — dropdown items cascade, drawer links slide in
+   -------------------------------------------------------------------------- */
+/* the underline under a top-level item draws in (it already snapped in) */
+@media (hover:hover){
+  html body .mast .mnav > div:hover .nl::after{transition:transform .32s var(--uvm-out)!important}
+}
+@media (hover:hover) and (min-width:961px){
+  html body .mnav .dd a{
+    transition:color var(--uvm-fast) var(--uvm-ease),padding-inline-start var(--uvm-fast) var(--uvm-ease),
+      background-color var(--uvm-fast) var(--uvm-ease),opacity .32s var(--uvm-out),translate .4s var(--uvm-out)}
+  html body .mnav > div:not(:hover):not(.open):not(:focus-within) > .dd a{opacity:0;translate:0 6px}
+  html body .mnav > div:is(:hover,.open,:focus-within) > .dd a{
+    transition-delay:0s,0s,0s,calc(var(--uvm-i,0) * 30ms + 70ms),calc(var(--uvm-i,0) * 30ms + 70ms)}
+}
+
+@keyframes uvmSlideIn{from{opacity:0;translate:var(--uvm-x,18px) 0}to{opacity:1;translate:none}}
+html[dir=ltr]{--uvm-x:-18px}
+html.mopen body .mdraw .md-b > *,
+html.mopen body .mdraw .md-a > *{animation:uvmSlideIn .5s var(--uvm-out) both;animation-delay:calc(var(--uvm-i,0) * 35ms + 120ms)}
+html body .mdraw{transition:transform .46s var(--uvm-out)!important}
+html body .mback{transition:opacity .36s var(--uvm-ease),visibility .36s!important}
+html body .mg > button svg{transition:transform var(--uvm-mid) var(--uvm-out)}
+
+/* --------------------------------------------------------------------------
+   5. COMPONENTS — accordions, tabs, toasts, cookie banner, back-to-top
+   -------------------------------------------------------------------------- */
+/* FAQ rows: the answer opens on a grid-rows track instead of jumping */
+html body .qa .ans{transition:max-height .45s var(--uvm-out)}
+html body .qa .pm{transition:transform var(--uvm-mid) var(--uvm-out),background-color var(--uvm-mid) var(--uvm-ease),border-color var(--uvm-mid) var(--uvm-ease)}
+@media (hover:hover){html body .qa button:hover .pm{border-color:currentColor}}
+html body details > summary{transition:color var(--uvm-fast) var(--uvm-ease)}
+html body details > summary svg{transition:transform var(--uvm-mid) var(--uvm-out)}
+
+/* tab buttons ease between states */
+html body :is([role=tab],.ms,.lnav a,.f-pill,.fltr button,.chip){
+  transition:background-color var(--uvm-mid) var(--uvm-ease),color var(--uvm-mid) var(--uvm-ease),
+    border-color var(--uvm-mid) var(--uvm-ease),box-shadow var(--uvm-mid) var(--uvm-ease),transform var(--uvm-mid) var(--uvm-out)}
+
+/* toast + cookie banner arrive with a little travel */
+html body #uvToast{transition:opacity .35s var(--uvm-ease),transform .45s var(--uvm-out)!important}
+html body #toTop{transition:opacity var(--uvm-mid) var(--uvm-ease),transform .4s var(--uvm-out),background-color var(--uvm-fast) var(--uvm-ease)!important}
+
+/* form fields: the focus ring grows in rather than snapping */
+html body :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]){
+  transition:border-color var(--uvm-fast) var(--uvm-ease),box-shadow var(--uvm-mid) var(--uvm-ease),background-color var(--uvm-fast) var(--uvm-ease)}
+
+/* --------------------------------------------------------------------------
+   6. LOADING — lazy images fade in over a quiet shimmer
+   -------------------------------------------------------------------------- */
+html body img.uvm-img{opacity:0;transition:opacity .6s var(--uvm-ease)!important}
+html body img.uvm-img.uvm-img-in{opacity:1}
+html body .uvm-sk{background-color:rgba(121,85,71,.07);
+  background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  background-size:220% 100%;background-repeat:no-repeat;animation:uvmShimmer 1.3s linear infinite}
+@keyframes uvmShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* --------------------------------------------------------------------------
+   7. REDUCED MOTION — nothing moves, nothing is hidden
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  html body .uvm-r,html body img.uvm-img{opacity:1!important;translate:none!important}
+  html body section.phead .wrap > *,
+  html.mopen body .mdraw :is(.md-b,.md-a) > *{animation:none!important}
+  html body .uvm-lift:hover,html body .uvm-lift:hover img{translate:none!important;scale:none!important}
+  html body .uvm-tilt{rotate:none!important}
+  html body .mnav .dd a{opacity:1!important;translate:none!important}
+  .uvm-rip{display:none!important}
+  html body .uvm-sk{animation:none!important;background-image:none!important}
+}

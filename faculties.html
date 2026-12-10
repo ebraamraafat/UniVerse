@@ -254,7 +254,7 @@ footer .bar{border-top:1px solid var(--line);padding:16px 0;display:flex;justify
 <style>
 /* ---- faculties page ---- */
 .fintro{border-bottom:1px solid var(--line)}
-.fintro .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 32px}
+.fintro .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 32px}
 .fi-card{display:block;padding:34px 28px;border-inline-start:1px solid var(--line);transition:.2s}
 .fi-card:last-child{border-inline-end:1px solid var(--line)}
 .fi-card:hover{background:var(--c-magenta-1000)}
@@ -293,8 +293,7 @@ footer .bar{border-top:1px solid var(--line);padding:16px 0;display:flex;justify
 .fsec .yrs{font:700 12.5px 'SG',Arial;white-space:nowrap}
 .fsec .cr{font:700 12.5px 'SG',Arial;white-space:nowrap;color:var(--crim)}
 .fsec .flink{font-size:11px;font-weight:800;color:var(--crim);white-space:nowrap}
-@media(max-width:900px){.fintro .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fsec .head{grid-template-columns:1fr;gap:24px}}
-@media(max-width:600px){.fintro .wrap{grid-template-columns:1fr;padding:0 16px}.fi-card{padding:24px 20px}}
+@media(max-width:900px){.fintro .wrap{grid-template-columns:1fr 1fr}.fsec .head{grid-template-columns:1fr;gap:24px}}
 </style>
 <style>
 @font-face{font-family:'SG';src:url(assets/fonts/SpaceGrotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
@@ -745,15 +744,53 @@ footer{background:linear-gradient(150deg,var(--c-magenta-200-3) 0%,var(--c-ink-1
       <img src="assets/logo-192.png" srcset="assets/logo-96.png 96w, assets/logo-192.png 192w, assets/logo-384.png 384w" sizes="56px" alt="UniVerse" width="192" height="143" decoding="async">
       <span class="wm"><b>Uni</b><span>Verse</span></span>
     </a>
-    <nav class="mnav" aria-label="القائمة الرئيسية">
-<div><span class="nl">الجامعة <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><div class="dd"><a href="about.html">عن الجامعة</a><a href="research.html">البحث العلمي</a><a href="directory.html">دليل أعضاء هيئة التدريس</a><a href="campus-life.html">الحياة الجامعية</a><a href="campus-map.html">خريطة الحرم</a><a href="tour.html">الجولة الافتراضية</a></div></div>
-<div class="hasmega"><span class="nl">الكليات والبرامج <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><div class="dd mega"><div class="mg-grid"><a class="mg-c" href="faculties.html#eng"><img alt="طلاب يدرسون الحاسبات والمعلومات" height="520" loading="lazy" sizes="(max-width:700px) 50vw, 45vw" src="assets/photos/w/students-laptop-780.jpg" srcset="assets/photos/w/students-laptop-640.jpg 640w, assets/photos/w/students-laptop-780.jpg 780w, assets/photos/students-laptop.jpg 1280w" width="780"/><b>الحاسبات والمعلومات</b><small>مسارات الحاسبات</small></a><a class="mg-c" href="faculties.html#eng"><img alt="الحرم الجامعي وبرامج الهندسة" height="438" loading="lazy" sizes="(max-width:700px) 50vw, 45vw" src="assets/photos/w/drone-e-780.jpg" srcset="assets/photos/w/drone-e-640.jpg 640w, assets/photos/w/drone-e-780.jpg 780w, assets/photos/drone-e.jpg 1280w" width="780"/><b>الهندسة</b><small>مسارات الهندسة</small></a></div><div class="mg-side"><span class="mg-h">استكشف الدراسة</span><a href="faculties.html">كل كليات الجامعة</a><a href="programs.html">برامج البكالوريوس</a><a href="courses.html">دليل المقررات</a></div></div></div>
-<div><span class="nl">القبول والتسجيل <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><div class="dd"><a href="apply.html">التقديم الإلكتروني</a><a href="admission.html">القبول والمصروفات</a><a href="calc.html">حاسبة المصروفات</a><a href="calendar.html">التقويم الأكاديمي</a></div></div>
-<div><span class="nl">الأنظمة الرقمية <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><div class="dd"><a href="lms.html" target="_blank" rel="noopener">UniVerse LMS<small>نظام إدارة التعلم</small></a><a href="portal.html">UniVerse Portal<small>بوابة الطالب</small></a><a href="paperless.html">UniVerse Paperless<small>الخدمات الإلكترونية</small></a></div></div>
+    <nav class="mnav">
+<div>
+<span class="nl">عن الجامعة <svg viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+<div class="dd">
+<a href="about.html#vision">الرؤية والرسالة</a>
+<a href="about.html#history">ما نبنيه</a>
+<a href="about.html#leaders">القيادات الأكاديمية</a>
+<a href="about.html#accred">الجودة والتميّز</a>
+<a href="tour.html">الجولة الافتراضية</a>
+<a href="campus-map.html">الخريطة والأخبار</a>
+<a href="directory.html">دليل أعضاء هيئة التدريس</a>
+<a href="research.html">البحث العلمي</a>
+</div>
+</div>
+<div class="hasmega">
+<span class="nl on grp-on">الكليات والبرامج <svg viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+<div class="dd mega"><div class="mg-grid"><a aria-current="page" class="mg-c" href="faculties.html#eng"><img alt="" height="520" loading="lazy" sizes="(max-width:700px) 92vw, 45vw" src="assets/photos/w/lab-780.jpg" srcset="assets/photos/w/lab-640.jpg 640w, assets/photos/w/lab-780.jpg 780w, assets/photos/lab.jpg 1280w" width="780"/><b>الحاسبات والمعلومات</b><small>4 برامج</small></a><a aria-current="page" class="mg-c" href="faculties.html#eng"><img alt="" height="438" loading="lazy" sizes="(max-width:700px) 92vw, 45vw" src="assets/photos/w/drone-e-780.jpg" srcset="assets/photos/w/drone-e-640.jpg 640w, assets/photos/w/drone-e-780.jpg 780w, assets/photos/drone-e.jpg 1280w" width="780"/><b>الهندسة</b><small>برنامجان</small></a></div><div class="mg-side"><span class="mg-h">روابط سريعة</span><a aria-current="page" href="faculties.html">كل الكليات والبرامج</a><a href="programs.html">مقارنة البرامج</a><a href="courses.html">دليل المقررات</a><a href="admission.html#fees">المصروفات والمنح</a><a href="apply.html">التقديم الإلكتروني</a></div></div>
+</div>
+<div>
+<span class="nl">القبول والتسجيل <svg viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+<div class="dd">
+<a href="apply.html">التقديم الإلكتروني</a>
+<a href="admission.html#steps">خطوات التقديم</a>
+<a href="admission.html#fees">المصروفات والمنح</a>
+<a href="admission.html#faq">الأسئلة الشائعة</a>
+<a href="calc.html#fees">حاسبة المصروفات</a>
+<a href="calendar.html">التقويم الأكاديمي</a>
+</div>
+</div>
+<div><a class="nl" href="campus-life.html" style="cursor:pointer">الحياة الجامعية</a></div>
+<div>
+<span class="nl">الأنظمة الرقمية <svg viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+<div class="dd">
+<a href="lms.html" target="_blank" rel="noopener">UniVerse LMS<small>نظام إدارة التعلم</small></a>
+<a href="portal.html">UniVerse Portal<small>بوابة الطالب</small></a>
+<a href="paperless.html">UniVerse Paperless<small>المعاملات بلا ورق</small></a>
+<!--uv-tools-menu-->
+<a href="assistant.html">المساعد الذكي</a>
+<a href="planner.html">مخطط الدراسة</a>
+<a href="dashboard.html">لوحة الطالب</a>
+<!--/uv-tools-menu-->
+</div>
+</div>
 </nav>
     <div class="macts">
       <button class="sicon" id="srchOpen" aria-label="بحث في الموقع"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-      <a class="btn-login" href="portal.html">بوابة الطالب</a>
+      <a class="btn-login" href="lms.html" target="_blank" rel="noopener">تسجيل الدخول</a>
     </div>
   </div>
 </header>
@@ -762,8 +799,8 @@ footer{background:linear-gradient(150deg,var(--c-magenta-200-3) 0%,var(--c-ink-1
 <section class="phead pst phead-tex"><div class="wrap">
   <div class="crumb"><a href="index.html">الرئيسية</a><span>←</span><b aria-current="page">الكليات والبرامج</b></div>
   <span class="sysno latin">كلية الهندسة والحاسبات</span>
-  <h1>كليات الجامعة،<br><em>مسارات نحو المستقبل</em></h1>
-  <p class="lede">من الحاسبات والهندسة إلى طب الفم والأسنان والصيدلة والعلاج الطبيعي وإدارة الأعمال. تواصل مع القبول لمعرفة تفاصيل البرامج المتاحة.</p>
+  <h1>الهندسة والحاسبات،<br><em>6 برامج</em> بكالوريوس</h1>
+  <p class="lede">من الذكاء الاصطناعي إلى العمارة والهندسة المدنية: برامج مصممة مع سوق العمل، تُدار بالكامل عبر <bdi>UniVerse</bdi> من التسجيل حتى التخرج.</p>
   <div class="cta"><a class="btn btn-fill" href="admission.html#steps">قدّم طلب الالتحاق</a><a class="btn btn-line" href="admission.html#fees">المصروفات الدراسية</a></div>
 <!-- kb10 · section map in the banner band (additive: delete this nav to revert) -->
 <nav class="kbmap-in" aria-label="روابط سريعة">
@@ -776,10 +813,6 @@ footer{background:linear-gradient(150deg,var(--c-magenta-200-3) 0%,var(--c-ink-1
 <section class="fintro"><div class="wrap">
   <a class="fi-card" href="#eng"><span class="no">01</span><b>الحاسبات والمعلومات</b><small>علوم الحاسب، الذكاء الاصطناعي، هندسة البرمجيات، هندسة الشبكات والأمن السيبراني</small><span class="go">البرامج <svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></span></a>
   <a class="fi-card" href="#eng"><span class="no">02</span><b>الهندسة</b><small>العمارة والهندسة المدنية</small><span class="go">البرامج <svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></span></a>
-  <a class="fi-card" id="faculty-dentistry" href="admission.html#steps"><span class="no">03</span><b>طب الفم والأسنان</b><small>للتعرّف على تفاصيل الدراسة والتقديم، تواصل مع القبول.</small><span class="go">تواصل مع القبول ←</span></a>
-  <a class="fi-card" id="faculty-pharmacy" href="admission.html#steps"><span class="no">04</span><b>الصيدلة</b><small>للتعرّف على تفاصيل الدراسة والتقديم، تواصل مع القبول.</small><span class="go">تواصل مع القبول ←</span></a>
-  <a class="fi-card" id="faculty-therapy" href="admission.html#steps"><span class="no">05</span><b>العلاج الطبيعي</b><small>للتعرّف على تفاصيل الدراسة والتقديم، تواصل مع القبول.</small><span class="go">تواصل مع القبول ←</span></a>
-  <a class="fi-card" id="faculty-business" href="admission.html#steps"><span class="no">06</span><b>إدارة الأعمال</b><small>للتعرّف على تفاصيل الدراسة والتقديم، تواصل مع القبول.</small><span class="go">تواصل مع القبول ←</span></a>
 </div></section>
 
 <!-- engineering -->
@@ -898,6 +931,8 @@ footer{background:linear-gradient(150deg,var(--c-magenta-200-3) 0%,var(--c-ink-1
     <div class="ft-col" id="contact">
       <h5>تواصل معنا</h5>
       <ul class="ft-contact">
+        <li><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> التجمع الخامس، القاهرة الجديدة، مصر</li>
+        <li><svg viewBox="0 0 24 24"><path d="M22 16.9v2a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h2a2 2 0 0 1 2 1.7c.1 1 .4 2 .8 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.7 2.9.8a2 2 0 0 1 1.6 2Z"/></svg> 16488 (الخط الساخن)</li>
         <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> info@universe.edu.eg</li>
       </ul>
     </div>
