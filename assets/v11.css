@@ -1016,3 +1016,35 @@ html[dir=ltr] :where(.al):hover .c{transform:translateX(3px)}
 .db-dates li{grid-template-columns:minmax(0,132px) 1fr auto}
 .db-sched td i.rm{font-style:normal;font-size:11px;opacity:.72;margin-inline-start:6px;white-space:nowrap}
 @media(max-width:700px){.db-sched td i.rm{margin-inline-start:0}}
+
+/* Student Portal and LMS shortcuts beside the sign-in control. */
+.macts .mquick{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border:1px solid var(--line2,var(--c-magenta-900));border-radius:999px;color:var(--ink,var(--c-ink-100-3));font-size:12px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.macts .mquick:hover{background:var(--soft,var(--c-paper-950-27));border-color:var(--crim,var(--c-bark-200));color:var(--crim,var(--c-bark-200))}
+@media(max-width:640px){.mast .macts{gap:6px}.macts .mquick{min-height:30px;padding:0 7px;font-size:11px}.mast .macts .btn-login{padding-inline:10px;font-size:12px}}
+
+/* Faculty cards inspired by the supplied carousel reference. */
+.faculty-carousel{padding:68px 0 76px;background:#f5f3f0;overflow:hidden}
+.faculty-carousel-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 24px}
+.faculty-carousel-head h2{margin:0;color:var(--crim,var(--c-bark-200));font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em}
+.faculty-carousel-controls{display:flex;gap:10px;flex:none}
+.faculty-carousel-controls button{width:44px;height:44px;border:1px solid var(--line,var(--c-sand-900));border-radius:50%;background:#fff;color:var(--crim,var(--c-bark-200));display:grid;place-items:center;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.faculty-carousel-controls button:hover:not(:disabled){transform:translateY(-2px);background:var(--crim,var(--c-bark-200));color:#fff;border-color:var(--crim,var(--c-bark-200))}
+.faculty-carousel-controls button:disabled{opacity:.38;cursor:default}
+.faculty-carousel-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.faculty-carousel-viewport{width:100%;overflow:hidden}
+.faculty-carousel-track{--faculty-gap:20px;display:grid;grid-auto-flow:column;grid-template-columns:repeat(11,minmax(0,calc((100% - 60px)/4)));gap:var(--faculty-gap);width:100%;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.faculty-card{min-width:0;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(65,48,40,.08);border-radius:14px;color:var(--ink,var(--c-ink-100-3));text-decoration:none;box-shadow:0 8px 22px rgba(29,24,21,.08);transition:transform .3s,box-shadow .3s}
+.faculty-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(29,24,21,.15)}
+.faculty-card-image{aspect-ratio:4/5;overflow:hidden;background:#e9e5e0}
+.faculty-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.faculty-card:hover .faculty-card-image img{transform:scale(1.045)}
+.faculty-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 17px 17px}
+.faculty-card-body h3{margin:0;font-size:clamp(16px,1.35vw,19px);font-weight:800;line-height:1.45}
+.faculty-card-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;color:var(--crim,var(--c-bark-200));font-size:13px;font-weight:700}
+.faculty-card-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.faculty-card:hover .faculty-card-link svg{transform:translateX(-3px)}
+html[lang="en"] .faculty-card:hover .faculty-card-link svg{transform:translateX(3px)}
+@media(max-width:980px){.faculty-carousel-track{grid-template-columns:repeat(11,minmax(0,calc((100% - 40px)/3)))}}
+@media(max-width:680px){.faculty-carousel{padding:52px 0 58px}.faculty-carousel-track{grid-template-columns:repeat(11,minmax(0,calc((100% - 20px)/2)))}.faculty-carousel-controls button{width:40px;height:40px}}
+@media(max-width:460px){.faculty-carousel-track{grid-template-columns:repeat(11,minmax(0,84%))}.faculty-card-image{aspect-ratio:5/6}}
+@media(prefers-reduced-motion:reduce){.faculty-carousel-track,.faculty-card,.faculty-card-image img,.faculty-carousel-controls button{transition:none!important}}
